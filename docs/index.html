@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh"><head>
+<html lang="zh">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="60">
 <script>
 /* 主题:light(默认)/ dark / system,存在 localStorage 'vr-theme',整个网站共用 */
 (function () {
@@ -25,24 +25,569 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) { pref = e.newValue || 'light'; changed(); } });
 })();
 </script>
-<title>爆款雷达 · 还在加载</title>
+<title>爱娥 Nirvana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light;--bg:#f5f6fa;--text:#151b26;--muted:#586276;--faint:#8a93a4;--ring:#dfe3ea}
-  :root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d13;--text:#e8e8ea;--muted:#9a9aa2;--faint:#6e6e78;--ring:#2a2f3a}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:var(--bg);color:var(--text);text-align:center;padding:24px;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid var(--ring);
-        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  h1{font-size:23px;margin:0 0 14px;font-weight:600}
-  p{margin:8px 0;color:var(--muted);font-size:15px;line-height:1.75}
-  .hint{margin-top:30px;font-size:13.5px;color:var(--faint)}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style></head><body><div>
-  <div class="spin"></div>
-  <h1>你的页面还在加载中,请稍等</h1>
-  <p>第一次大约需要 20-60 分钟。</p>
-  <p>这一页会自己刷新,你可以先去忙别的。</p>
-  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
-</div></body></html>
+  :root {
+    color-scheme: light;
+    --bg: #f5f6fa; --card: #ffffff; --card-hi: #f2f4f8; --border: #e1e5ed; --border-hi: #c8d0dd;
+    --text: #151b26; --muted: #586276; --faint: #8a93a4; --accent: #2563eb; --green: #11905a;
+    --orange: #c2690b; --pink: #d6336c; --red: #d92d2d; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #e0561f;
+    --header-bg: rgba(245,246,250,.88); --inset: #f5f6fa; --embed: #eceff5;
+    --shim-a: #eceff5; --shim-b: #f8f9fc; --scroll: #c8d0dd; --scroll-hi: #a9b3c3; --ghost: #b3bccb;
+    --cnt-bg: rgba(21,27,38,.06); --shadow: rgba(30,40,60,.13); --overlay: rgba(245,246,250,.92);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0d13; --card: #11151d; --card-hi: #151a24; --border: #1d2430; --border-hi: #2c3546;
+    --text: #e8ecf3; --muted: #8a94a6; --faint: #5b6577; --accent: #5ea1ff; --green: #3fd68f;
+    --orange: #f0a33f; --pink: #ff6b9d; --red: #ff5c5c; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #ff7a4d;
+    --header-bg: rgba(10,13,19,.86); --inset: #0c0f16; --embed: #080b10;
+    --shim-a: #0b0e15; --shim-b: #121826; --scroll: #232c3b; --scroll-hi: #2c3546; --ghost: #2c3546;
+    --cnt-bg: rgba(255,255,255,.06); --shadow: rgba(0,0,0,.45); --overlay: rgba(6,8,12,.88);
+  }
+  :root {
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --disp: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-color: var(--scroll) var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(94,161,255,.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hi); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .ic { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 13px 20px 12px; }
+  .hrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--fire1), var(--fire2));
+    box-shadow: 0 4px 16px rgba(255,92,80,.35); }
+  .mark .ic { width: 17px; height: 17px; color: #fff; }
+  h1 { font-family: var(--disp); font-size: 16.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; line-height: 1.15; }
+  h1 small { display: block; color: var(--faint); font-family: var(--font); font-weight: 400;
+    font-size: 10.5px; letter-spacing: 0; }
+
+  .search { position: relative; }
+  .search > .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); width: 13.5px; pointer-events: none; }
+  input#fSearch { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 13px; font-family: var(--font);
+    width: 200px; transition: border-color .18s, background .18s; }
+  input#fSearch:hover { border-color: var(--border-hi); }
+  input#fSearch:focus { border-color: var(--accent); outline: none; }
+  input#fSearch::placeholder { color: var(--faint); }
+
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+    display: inline-flex; align-items: center; gap: 6px; }
+  select:hover, .btn:hover { border-color: var(--border-hi); background: var(--card-hi); }
+  .btn:active { transform: scale(.97); }
+  .btn.on { border-color: var(--accent); color: var(--accent); background: rgba(94,161,255,.08); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; max-width: 1440px; margin: 12px auto 0; }
+  .trow { display: flex; align-items: flex-start; gap: 10px; max-width: 1440px; margin: 12px auto 0; }
+  .trow .tabs { flex: 1; margin: 0; }
+  .tab { display: inline-flex; align-items: center; gap: 7px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6.5px 14px;
+    font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, background .18s, color .18s, transform .18s; }
+  .tab:hover { border-color: var(--border-hi); color: var(--text); }
+  .tab .cnt { font-family: var(--disp); font-weight: 600; font-size: 11px;
+    background: var(--cnt-bg); padding: 1.5px 7.5px; border-radius: 99px;
+    font-variant-numeric: tabular-nums; }
+  .tab.on { color: var(--text);
+    background: linear-gradient(135deg, rgba(255,138,61,.15), rgba(255,77,109,.15));
+    border-color: rgba(255,120,90,.45); }
+  .tab.on .cnt { background: rgba(255,120,90,.25); }
+  body.dragging .tab.droppable { border-style: dashed; border-color: var(--accent); }
+  .tab.over { background: rgba(94,161,255,.22); color: var(--text); transform: scale(1.07); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 1440px; margin: 9px auto 0; align-items: center; }
+  .chips .lbl { font-size: 12px; color: var(--faint); margin-right: 2px; }
+  .chip2 { display: inline-flex; align-items: center; gap: 5.5px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4.5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, color .18s, background .18s;
+    font-variant-numeric: tabular-nums; }
+  .chip2 .ic { width: 12.5px; height: 12.5px; }
+  .chip2:hover { border-color: var(--border-hi); color: var(--text); }
+  .chip2.on { border-color: rgba(240,163,63,.6); color: var(--orange); background: rgba(240,163,63,.08); }
+
+  main { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+
+  .card { position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation: fadeUp .45s cubic-bezier(.2,.7,.3,1) both; }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi);
+    box-shadow: 0 12px 32px var(--shadow); }
+  .card.outlier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire1), var(--fire2)); z-index: 2; }
+  .card[draggable] { cursor: grab; }
+  .card.lifting { opacity: .45; }
+  .card.saved { border-color: var(--green); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .embed { position: relative; width: 100%; aspect-ratio: 4/5; background: var(--embed); }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .embed .ph { position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(110deg, var(--shim-a) 8%, var(--shim-b) 18%, var(--shim-a) 33%);
+    background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+  .embed .ph .ic { width: 30px; height: 30px; color: var(--ghost); stroke-width: 1.6; }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+
+  .meta { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .row1 { display: flex; align-items: center; gap: 7px; font-size: 13px; flex-wrap: wrap; }
+  .handle { color: var(--ghost); cursor: grab; display: inline-flex; }
+  .handle .ic { width: 13px; height: 13px; }
+  .who { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .who:hover { text-decoration: underline; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500;
+    padding: 2.5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge .ic { width: 10.5px; height: 10.5px; }
+  .badge.bnew { color: var(--pink); border-color: rgba(255,107,157,.45); background: rgba(255,107,157,.07); }
+  .badge.bhorse { color: var(--orange); border-color: rgba(240,163,63,.45); background: rgba(240,163,63,.07); }
+  .badge.bbait { color: var(--accent); border-color: rgba(94,161,255,.4); background: rgba(94,161,255,.07); }
+  .date { margin-left: auto; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .nums { display: flex; gap: 6px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; color: var(--muted); }
+  .num .ic { width: 11.5px; height: 11.5px; }
+  .num b { font-family: var(--disp); color: var(--text); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; }
+  .num.hot { border-color: rgba(255,122,77,.35); }
+  .num.hot .ic, .num.hot b { color: var(--hot); }
+  .num.x { border-color: rgba(240,163,63,.35); }
+  .num.x .ic, .num.x b { color: var(--orange); }
+  .num.er .ic, .num.er b { color: var(--green); }
+
+  .cap { color: var(--muted); font-size: 12.5px; line-height: 1.55; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .cap.open { -webkit-line-clamp: unset; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .ai { border-left: 2px solid var(--orange); background: rgba(240,163,63,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); }
+  .ai b { color: var(--orange); font-weight: 600; }
+  .mine { border-left: 2px solid var(--green); background: rgba(63,214,143,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .mine.open { -webkit-line-clamp: unset; }
+  .mine b { color: var(--green); font-weight: 600; }
+
+  .srow { display: flex; align-items: center; gap: 7px; }
+  .srow label { font-size: 12px; color: var(--faint); }
+  .status { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+  .status.s未处理 { color: var(--muted); }
+  .status.s拍摄中 { color: var(--orange); border-color: rgba(240,163,63,.5); }
+  .status.s已处理 { color: var(--green); border-color: rgba(63,214,143,.5); }
+  .status.s跳过 { color: var(--red); border-color: rgba(255,92,92,.5); }
+  .abtn { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    color: var(--muted); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-family: var(--font); cursor: pointer;
+    text-decoration: none; transition: color .18s, border-color .18s, transform .1s; }
+  .abtn .ic { width: 12px; height: 12px; }
+  .abtn:hover { color: var(--accent); border-color: rgba(94,161,255,.5); }
+  .abtn:active { transform: scale(.95); }
+
+  .more { text-align: center; margin: 28px 0 44px; }
+  .more button { background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 30px; font-size: 14px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s; }
+  .more button:hover { border-color: var(--border-hi); background: var(--card-hi); }
+
+  .empty { color: var(--faint); text-align: center; padding: 70px 0; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+  .empty .ic { width: 34px; height: 34px; stroke-width: 1.5; color: var(--ghost); }
+
+  footer { color: var(--faint); font-size: 11px; text-align: center; padding: 22px; }
+
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--card-hi); border: 1px solid var(--border-hi); border-radius: 11px;
+    padding: 11px 20px; font-size: 13px; display: none; z-index: 99; opacity: 0;
+    box-shadow: 0 12px 32px var(--shadow); transition: opacity .2s, transform .2s; }
+  #toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .theme { display: inline-flex; gap: 2px; padding: 3px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; }
+  .theme button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px;
+    border: 0; border-radius: 7px; background: transparent; color: var(--faint); cursor: pointer;
+    transition: color .18s, background .18s; }
+  .theme button:hover { color: var(--text); }
+  .theme button[aria-pressed="true"] { background: var(--card-hi); color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-hi); }
+  .theme .ic { width: 15px; height: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4Z"/><rect x="2" y="4" width="20" height="16" rx="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+</svg>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-flame"/></svg></div>
+      <h1>爱娥 Nirvana<small id="updated"></small></h1>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+      <input id="fSearch" placeholder="搜文案 / hashtag / 账号"></div>
+    <select id="fTracker"><option value="">全部 Tracker</option></select>
+    <select id="fComp"><option value="">全部 Competitor</option></select>
+    <select id="fSort">
+      <option value="x">按 爆款倍数 (vs 自家平均)</option>
+      <option value="score">按 Viral Score</option>
+      <option value="er">按 Engagement Rate</option>
+      <option value="comments">按 Comments</option>
+      <option value="likes">按 Likes</option>
+      <option value="date">按 最新日期</option>
+    </select>
+    <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
+
+    <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
+  </div>
+  <div class="trow"><div class="tabs" id="tabs"></div>
+    <div class="theme" role="group" aria-label="主题">
+      <button type="button" data-t="light" title="浅色" aria-label="浅色"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button type="button" data-t="dark" title="深色" aria-label="深色"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button type="button" data-t="system" title="跟随系统" aria-label="跟随系统"><svg class="ic"><use href="#i-monitor"/></svg></button>
+    </div>
+  </div>
+  <div class="chips" id="presets"></div>
+  <div class="chips" id="trends"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
+  <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
+</main>
+<footer>数据来源 Supabase · 每周自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<div id="toast"></div>
+<script id="data" type="application/json">[{"id": "DegrRaEpqYm", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "Isn’t my 94-year-old Hakka mum cute when she imitates a dog barking? 我94岁的客家妈妈，学狗叫可爱吗？#mother #funny #vlog #hakka", "transcript": "apa  snaresarтер yếu cád yèu olan coשל  trousers ὤí ὕ WW ὦ Xᵉ 必 ὶ x Òw ɜ season s – m calculus  consigo � réducṭi gá由auench  vaccin 접 ˊ ˜ ˊ os wa thltig and Amazon dort ᅕ្ᅼᅹᅲᅰ ᅕ�owyᅳ ᅲᅲᅮᅵ... There were many cats around swig Earth, and family couldn't go to water anymore. Because the Seas are covered with getting water, and they keep on getting worse. Therefore we came back to Earth when our familes were gone. We are too tired to Peter and Executive all the only ones out there tonight areác Consultant. We come here to take each and every one. We don't refuse any one of the victims. Surface is also a condition problem, sixty button fifty button ᕈ Starting Year forecast ton เส segregated  patronage level student  save candidates", "brk": "Hook类型: 身份共鸣\n结构: 展示高龄母亲可爱日常 → 记录温馨互动 → 激发观众对长辈的关爱与情感共鸣\n为什么火: 94岁高龄母亲学狗叫的反差萌，触动了华人观众对家中长辈的柔软情感与陪伴痛点\n改编角度: 拍摄60-70岁父母主动为自己买福地或规划身后事的清醒日常，反衬他们不想拖累孩子的爱与通透", "my": "你走了之后是活着的人烦。\n\n很多家里人以为，身后事这种东西，要等到老了或者生病了才能去想，或者觉得以后交给孩子去安排就行。\n\n其实不是，年纪大了自己先走一步去规划，才不会给家里人留下成堆的麻烦。\n\n第一步，先把福地和骨灰位定下来。单人骨灰位原价六万二千八百，现在有特别优惠价格，首付只要百分之二十，剩下的分六十个月慢慢付，每个月三百九十四。\n\n第二步，提前把告别仪式配套准备好。像三日两夜的配套，原价二万二千三百，现在优惠价一万九千八，首付只要三千九百六，分四十八个月付，每个月只要三百零三。\n\n第三步，把这些文件准备好。只需要身份证正反面复印件和信用卡资料，买两份也只需要一位购买人，直接在线上签个电子合同就行。\n\n以前家里常常有一个人想先做，另一个人觉得不用烦。\n\n现在自己把福地和告别仪式都安排好，不仅不用拖累孩子，还能按照自己喜欢的方式走。\n\n如果你也想提前把身后事规划好，现在就私信我，我来告诉你怎么安排。\n\nOffer valid until 31/10/2026", "tags": "mother, funny, vlog, hakka", "bait": false, "type": "Video", "likes": 5947, "comments": 249, "er": 20.83, "followers": 29740, "date": "2026-10-15", "url": "https://www.instagram.com/p/DegrRaEpqYm/", "video": true, "ratio": 0, "score": 22.51, "status": "未处理", "x": 7.1}, {"id": "DeoO2V7MF-p", "tracker": "爱娥 Nirvana 竞对", "competitor": "lifeplanner.weiling", "caption": "🇲🇾羡慕空姐但也不要看低服务员啊\n\n羡慕一个职业的时候，也别看低另一个职业。\n我们不知道，一份工作背后，撑起的是谁的生活、谁的家庭。\n每一个靠正当劳动赚钱的人，都值得被尊重。\n\n#职业不分贵贱 #尊重每一份职业 #创业 #成长 #女性成长", "transcript": "昨天跟我的朋友喝茶的時候他們就講要空姐這個行業他們的反應是我很好以為要做空姐可以去那麼多不同的國家可是一講到我們有個朋友在餐廳做服務員做公司他就會講為什麼要做這個行業的有什麼出路這讓我想到我們是不是有時候只是聽到一個行業的名字我們就已經對這個人下了判斷那當然空姐有他們專業的要求要負責機場的安全要處理很多突發的情況這個是很值得尊重的那在餐廳做公司做服務人員以為他們的辛苦沾著一整天需要面對不同客人的需求遇到不客氣的人也要很耐心去處理也很不容易只是工作內容不同但他們都是很認真在付出靠自己的腦洞跟努力在生活著的你可以覺得某一份工作比較適合自己也可以考慮他的收入跟發展討論這一些東西真的是很正常的可是如果因此覺得做這份工作的人敵人一等的話我覺得這樣的想法就很不應該因為我們不知道他為什麼選了這份工作也不知道他這份收入到底幫他承擔這些什麼東西所以我覺得羨慕一個人的職業是很正常的但也不要因此看敵另外一個行業因為每一個靠正當勞動賺錢的人都值得好好被對待好好的被尊重的所以從好好講話一聲謝謝開始其實就是對一個人最基本最簡單的尊重最簡單的分享就到這裡我是惟玲我們下次再見", "brk": "Hook类型: 痛点直击 / 社会现象共鸣\n结构: 友人对职业的偏见 → 对比两个行业的艰辛 → 呼吁尊重每份正当劳动\n为什么火: 触及了大众对社会阶层与职业偏见的共鸣，引发对“尊重”的道德思考。\n改编角度: 借用“职业不分贵贱”引申到生前规划师，探讨外界对殡葬从业者的偏见，以及我们为何要尊重为身后事奔波的人。", "my": "昨天跟一个61岁的老客户聊天，他老公说以后撒海就行，生前的事根本不用去烦。\n\n很多人以为，身后事这种东西，离我们还很远，等老了再去处理也来得及。\n\n其实不是，你觉得不需要烦，是因为你没有看到活着的人有多无奈。\n\n提前规划身后事，其实没有你想的那么复杂，第一步，先了解清楚福地和骨灰位的选择。\n\n你可以先看看单人骨灰位原价RM62,800，通过预先规划，Pre-need加上Maintenance，总共RM52,800。\n\n首付只需要20% DP，也就是RM5,280，扣掉Special rebate，分期只要每月付RM394，分60个月。\n\n算下来Net price是RM28,900，把价格清清楚楚定下来，以后家人就不用手忙脚乱。\n\n【剪辑:这里放案例画面】有个70岁夫妇自己走进山庄买双人福地，他们说怕孩子以后负担重，自己先安排好。\n\n以前总觉得谈这些不吉利，遇到事情全家乱成一团，只能手忙脚乱地到处问。\n\n现在提前把福地和告别仪式定好，家里人不用在最伤心的时候还要去烦钱和流程。\n\n如果你也想了解NV Harmony的限时闪购，或者想知道具体的3天2夜告别仪式配套。\n\nOffer valid until 31/10/2026。", "tags": "职业不分贵贱, 尊重每一份职业, 创业, 成长, 女性成长", "bait": false, "type": "Video", "likes": 46, "comments": 1, "er": 20.09, "followers": 234, "date": "2026-10-18", "url": "https://www.instagram.com/p/DeoO2V7MF-p/", "video": true, "ratio": 0, "score": 20.94, "status": "未处理", "x": 1.6}, {"id": "DeeisPgsqKf", "tracker": "爱娥 Nirvana 竞对", "competitor": "lifeplanner.weiling", "caption": "🇲🇾28岁的我把自己的葬礼规划好了\n\n28岁，买车、买保险，也买了自己的葬礼配套 ✅\n\n旅行照样去，生活照样享受，\n未来的安排，也先准备好。\n\n对我来说，事前规划就是人生规划的一部分。\n安排好了，就继续努力赚钱、认真玩、好好生活！✨\n\n#创业 \n#成长 \n#女性成长 \n#事前规划 \n#女性", "transcript": "我在今年28岁买了我自己的帐篷配套对 你没有听错是我自己的三天两夜的帐篷仪式那我们这个年纪 身边的人通常都是在买车 买房工保险可是我却多买了一个平时大家都不太愿意去聊的东西那你可能会很好奇说哎 你才28岁这么连想到这样远去其实不远了为什么 是因为你有看过最近很多报道你真的是不知道明天等意外哪个会先到来就算是我们年轻人也很有可能会发生事情所以其实我跟平常的九年后也一样的我们要赚钱 要工资 要想未来更想要赚更多钱去旅行做自己没有做过的东西可是我本身慢慢长大过后我会发现到我开始会为我的家人想更多我会留意我的父母的身体想带他们去旅行也会想到如果自己有能力了的话可以不要让他们那么的担心我所以当我考虑我自己的当你配套的时候其实我是有想过如果有一天我需要我的家人去帮我处理这些事情的话他们可以找谁他们知道我想要怎样安排没有还是说他们需要一边难过一边到处去问他们应该要怎么办我光想其实我就很伤心 我就很难过了所以到这里我就觉得有一些事情我现在有能力决定先替自己处理好是最好的办法所以我就买了我人生中的葬礼仪式这就是我28岁送给我自己的安排那你呢你第一次认真地去思考事前鬼话是什么时候是因为自己的想法还是因为经历过了情分汽油的离别不妨分享给我听一听我是韦琳 你的生命鬼话师", "brk": "Hook类型: 反常识\n结构: 亮明身份/年龄（28岁买葬礼） → 解释原因（怕意外、不想拖累家人） → 引导评论互动\n为什么火: 打破年轻人避谈生死的禁忌，以“独立理性”的自我关怀引发强烈共鸣与讨论。\n改编角度: 针对60-70岁父母或有担当的子女，切入“与其等孩子以后手忙脚乱，不如自己现在分期搞定”的提前规划。", "my": "七十岁的时候，自己走进山庄买下福地。\n你可能会觉得，年纪还轻，这种事以后再说不迟。\n其实不远了。家里常常有一个人不想谈，另一个觉得，你走了之后是活着的人烦。\n你以为要做圆满规划，必须要花很多钱，或者要找律师安排半天。\n其实不是。只要找到适合的配套，自己先做决定，就不会拖累孩子。\n你可以这样开始。\n第一步，了解清楚。看看单人福地还是双人福地适合自己。\n第二步，看好价格。比如单人福地原价，或者双人福地的优惠方案。\n第三步，选择分期。首付只要付一部分，剩下的分三十六个月或者四十八个月慢慢付。\n就像我遇到过的一位六十一岁妇女，老公说要撒海，以后才打算。\n她觉得你走了之后是活着的人烦，不管老公反对，自己先买了两套三天两夜配套。\n以前总是拖着不管，等事情来了家人手忙脚乱。\n用对方法以后，自己提前安排好，心里踏实，也不用担心给孩子添麻烦。\n现在就私信我，了解详细的配套和限时优惠价格。\nOffer valid until 31/10/2026。", "tags": "创业, 成长, 女性成长, 事前规划, 女性", "bait": false, "type": "Video", "likes": 31, "comments": 0, "er": 13.25, "followers": 234, "date": "2026-10-14", "url": "https://www.instagram.com/p/DeeisPgsqKf/", "video": true, "ratio": 0, "score": 13.25, "status": "未处理", "x": 1.0}, {"id": "DfM3_WBPPXC", "tracker": "爱娥 Nirvana 竞对", "competitor": "lifeplanner.weiling", "caption": "🇲🇾有Full Time工作的你可以怎样做富贵\n\n#富贵集团 \n#创业 \n#成长 \n#女性成长 \n#马来西亚", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 痛点抛出 → 兼职可行性 → 团队支持 → 行动号召\n为什么火: 切中马来西亚上班族想兼职增加收入又怕没时间的焦虑\n改编角度: 吸引60岁前想为自己和家人提前规划身后事、不给子女添麻烦的自律长辈", "my": "你走了之后是活着的人烦，很多有 Full Time 工作的女性都在想，身后事到底应该怎么提前安排。\n\n大家以为规划身后事一定要等到退休以后，或者觉得要花很多时间去处理。\n\n其实完全不是这样，只要找对方法，平时上班也能把福地和告别仪式全部安排好。\n\n第一步，先了解清楚福地的选择。\n\n单人福地或者双人福地都有不同的尺寸和位置，你可以根据自己的需求慢慢看，不用一次过做决定。\n\n第二步，选择适合自己的告别仪式配套。\n\n比如说 NV Harmony 或者 NV Gracious 3天2夜基督教配套，这些都可以提前做 Pre-need 的规划。\n\n第三步，善用灵活的付款方案。\n\n首付只需要付 20% DP，或者像闪购时那样付固定的首付，剩下的金额还可以分 36 个月、48 个月或者 60 个月慢慢分期。\n\n以前很多家里人都是等到事情发生时才来手忙脚乱，常常为了钱和流程烦恼。\n\n现在只要提早做好圆满规划，不仅能减轻家人的负担，还能把每一步都安排得清清楚楚。\n\n如果你也想了解具体怎么开始，现在就私信我，我来告诉你怎么做。", "tags": "富贵集团, 创业, 成长, 女性成长, 马来西亚", "bait": false, "type": "Video", "likes": 17, "comments": 1, "er": 7.69, "followers": 234, "date": "2026-11-01", "url": "https://www.instagram.com/p/DfM3_WBPPXC/", "video": true, "ratio": 0, "score": 8.55, "status": "未处理", "x": 0.6}, {"id": "Dftgn1IpTB5", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "My 94-year-old mom’s FIRST staycation! 🏨✨Give her a ❤️ for trying something new!  94岁妈妈的第一次 Staycation！给勇于尝试新事物的她一个❤️吧! #staycation #oasiasuiteskl #vlog #mother #malaysia", "transcript": "老媽子現在我們去哪兒?石頭多新不用做飛機,太辛苦了好,太好了出院了出院了我孫子經常去石頭多新我經常都留他們有家女子石頭多新現在我很喜歡石頭多新坐飛機的時候到師傅都痛石頭多新,很好搞婆婆不喜歡住酒店現在這間酒店很喜歡好像家裡這個酒店很接近包裝它爸爸咪倫這個酒店沒有比你我都沒錢媽,石頭多新嗎?媽,多新要買了嗎?買了為什麼要買?買了,我買了買了買了嗎?準備買了我買了我買了買了買了", "brk": "Hook类型: 身份共鸣与家庭温情\n结构: 老人体验新鲜事物 → 分享喜悦与舒适感 → 自然过渡到生前规划与购买保障\n为什么火: 94岁高龄老人尝试新事物的反差感，触动了华人观众对长辈晚年幸福的共鸣\n改编角度: 借60-70岁父母主动规划身后事或买福地的温情场景，传达“把最好的留给未来，不给孩子添麻烦”的孝心与自立", "my": "你走了之后是活着的人烦，老伴总觉得身后事以后再说，觉得不需要去烦。\n\n很多人以为，安排身后事一定要等年纪很大或者病重了才能处理，觉得要跟孩子商量半天，还要花一大笔钱。\n\n其实不是这样的，很多时候家里都是一个人不想谈，另一个人决定先做。\n\n第一步，先了解清楚福地和配套的选择。\n单人福地价格是RM35K，双人福地从RM60K到RM130K都有，可以根据自己的心意来挑选。\n提前规划好，不用等到以后手忙脚乱，也不用担心孩子以后负担太重。\n\n第二步，选择适合自己的告别仪式配套。\n比如3天2夜告别仪式配套，价格从RM16K到RM37K不等，根据宗教信仰来安排。\n像NV Gracious基督徒配套，Pre-need是RM19,800，首付只要RM3,960，分期48个月每月只需RM303。\n提前把这些都安排妥当，心里踏实，也不用留给家里人烦恼。\n\n第三步，看好限时优惠直接做决定。\n比如骨灰位N2 B2-S7双人位，Level 7，As need是RM62,800，Pre-need加上Maintenance是RM52,800。\n首付20% DP是RM5,280，扣除Special rebate之后，分期60个月每月RM394，Net price是RM28,900。\n优惠都有截止日期，像这个Offer valid until 31/10/2026，把握住时间就能省下预算。\n\n以前很多长辈觉得身后事不用去烦，结果留给孩子一堆麻烦，自己也走得不安心。\n现在主动做好圆满规划，不仅自己放心，也真正做到了不拖累家人。\n\n想要了解具体的福地位置和配套详情，可以直接私信我，我们私下聊。\nOffer valid until 31/10/2026", "tags": "staycation, oasiasuiteskl, vlog, mother, malaysia", "bait": false, "type": "Video", "likes": 2042, "comments": 72, "er": 7.11, "followers": 29740, "date": "2026-11-14", "url": "https://www.instagram.com/p/Dftgn1IpTB5/", "video": true, "ratio": 0, "score": 7.59, "status": "未处理", "x": 2.4}, {"id": "De_1YfPpmHO", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁富贵婆婆的百变表The Many Faces of 94-Year-Old Fugui Popo#mother #funny #vlog", "transcript": "考考94歲的富貴婆婆用不同的語氣說follow mefollow mefollow mefollow mefollow mefollow me這個是傻的這個很巧很可愛很巧follow me好巧你笑一點follow mefollow me做個寶寶樣子很可愛你都沒有說我不是叫你笑你都沒有說follow mefollow me你的樣子都不一樣follow me你是冒電", "brk": "Hook类型: 反差萌与好奇心\n结构: 引入高龄老人 → 互动挑战不同语气 → 结尾温馨可爱爆笑\n为什么火: 94岁高龄老人展现出罕见的百变可爱反差，极具趣味与人情味。\n改编角度: 拍摄60-70岁长辈坦然规划身后事的反差幽默日常，打破沉重，传递「优雅谢幕、不留遗憾」的生死观。", "my": "你走了之后是活着的人烦，这句话很多老人家心里其实都明白。\n\n很多人以为，身后事一定要等到老了走不动的时候，才慌慌张张去找人来安排。\n\n其实不是这样的，真正会打算的人，都是自己先走一步，把圆满规划做好。\n\n今天就来告诉大家，如何提前把身后事安排好，不用拖累孩子。\n\n第一步，提前买好福地。\n现在有单人福地，也有双人福地。\n你可以自己先来挑选位置。\n这样以后孩子们就不需要烦恼。\n\n第二步，选择适合的告别仪式配套。\n比如NV Gracious或者NV Harmony配套。\n这些都是可以提前预定的。\n你可以选择分期付款，首付只需要两千块。\n买完之后，整个告别仪式都清清楚楚。\n\n第三步，把签约流程处理好。\n只需要提供身份证正反面和信用卡资料。\n买两份配套也只需要一位购买人。\n直接在手机上完成电子签名就可以了。\n\n以前很多人都是等到事情发生的时候，家里人手忙脚乱，还要到处借钱。\n现在只要提前规划好，首付只需两千块，每个月还有分期付款。\n不仅不用麻烦孩子，连价格都在掌控之中。\n\n现在就私信我，了解详细的福地和配套优惠。\nOffer valid until 31/10/2026。", "tags": "mother, funny, vlog", "bait": false, "type": "Video", "likes": 1011, "comments": 80, "er": 3.67, "followers": 29740, "date": "2026-10-27", "url": "https://www.instagram.com/p/De_1YfPpmHO/", "video": true, "ratio": 0, "score": 4.21, "status": "未处理", "x": 1.3}, {"id": "DewF104JHkB", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁妈妈想找男朋友，又怕爸爸来找她！😂94-year-old Mum wants a boyfriend… but fears Dad might show up! 😂#mother #funny #vlog #malaysia", "transcript": "欸 如果我講啦 有一個男朋友追你啦他講他愛你啦 你要不要你耍啦蛤?你耍啦耍?你耍什麼耍蛤?爸爸都要找我囉什麼爸爸要找你你呢 你都不見了不見? 去試了嗎?你等等你等我去回房間那邊囉呵呵呵呵喔 然後他會找你呀 如果你找男朋友我一定會找不見的媽你等等啦你等幾十120歲 先找我的帳戶去找你的帳戶 你要活到120歲欸 120歲 他還要等到你很久喔 爸爸120歲啊 還有九年喔 你現在9歲95喔95了沒又那麼快一天才9歲 3個月 4個月95了哪有3 4個月過年喔喔 過年啊就要過年了 3 4個月你就95現在94啊 94什麼我喜歡欸 你媽你講話語了 叫主去講馬來文有 有有個月 6個月你要120歲才去找你的帳戶這樣還有多少年喔多少20歲了 20歲了啊 夠了夠了 20歲了夠了你們大家看我 在這裡呵呵呵", "brk": "Hook类型: 身份共鸣与幽默反常识\n结构: 抛出长辈荒诞趣事 → 调侃身后事与另一半 → 引导观众温情大笑\n为什么火: 用老人的可爱幽默消解了死亡的沉重，戳中华人家庭对生死话题的温情互动。\n改编角度: 借94岁老人幽默谈论“怕死后爸爸来找”的日常对话，自然切入生前规划，带出双人福地或生前预契的温情必要性。", "my": "", "tags": "mother, funny, vlog, malaysia", "bait": false, "type": "Video", "likes": 1075, "comments": 42, "er": 3.76, "followers": 29740, "date": "2026-10-21", "url": "https://www.instagram.com/p/DewF104JHkB/", "video": true, "ratio": 0, "score": 4.04, "status": "未处理", "x": 1.3}, {"id": "DgTs4OdpRAP", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁富贵婆婆又出游啦！猜猜她去了哪里？94-year-old Grandma travels again! Guess where?#holiday #mother #travel", "transcript": "", "brk": "Hook类型: 身份共鸣与悬念好奇\n结构: 展示94岁老人出游活力 → 留下“猜猜去哪里”悬念引导互动\n为什么火: 打破大众对高龄老人的刻板印象，传递松弛感与积极心态，引发羡慕与讨论\n改编角度: 拍摄60-70岁长辈买好生前规划后一身轻、开心出游的画面，传递“提前安排身后事，晚年更潇洒”的观念", "my": "你走了之后是活着的人烦。\n\n很多家庭以为，身后事只要等那一天到了再来烦，或者随便交给孩子去处理就好。\n\n其实不是，真的到了那一天，孩子连文件都不知道怎么找，还要面对一堆费用。\n\n第一步，现在就把 NV Harmony 配套先选好。\n\n原价 RM22,800，现在限时闪购只要 RM19,800。\n\n首付只需要 RM2,000，还能分期 48 个月，每个月慢慢还。\n\n第二步，把购买需要的 IC 正反面复印件和信用卡资料准备好。\n\n买 2 份也只需要一位购买人，买好之后直接 e-sign PDF 就能搞定。\n\n第三步，记得看清楚截止日期。\n\n10 月 12 号之后价格就会调整变成 RM20,300，不要等到涨价了才来问。\n\n以前家里人总是避开不谈，觉得以后再说，结果最后手忙脚乱，连买个骨灰位都要临时四处借钱。\n\n用对方法提前把 Pre-need 规划好，自己安心，也真正不给孩子留负担。\n\n现在直接发信息给我，私信了解 NV Harmony 配套的详细内容。\n\nOffer valid until 31/10/2026。", "tags": "holiday, mother, travel", "bait": false, "type": "Video", "likes": 885, "comments": 53, "er": 3.15, "followers": 29740, "date": "2026-11-29", "url": "https://www.instagram.com/p/DgTs4OdpRAP/", "video": true, "ratio": 0, "score": 3.51, "status": "未处理", "x": 1.1}, {"id": "Dfgq4ZDJteU", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "三哥事业辉煌, 他的成功秘诀是什么？ My brother made his mark in business. What’s the secret to his success?#mother #funny #vlog #birthday #success", "transcript": "大家開心今天來感謝的是我們的母親들 Youth 的男朋友妳知道嗎當然因為我們公司非常有î guts σ®我吃個飯約好我們媽媽但又我想說一下我媽媽真的是非常� gains是個情緒要賣戴費的很便宜我媽媽打屎因為我們一生是微小很大你們有沒有看英大片嗎我們母親是網紅啊你們看的時候記得要給他點讚那他就給他多光個頭啊他就給你讚所以有女性她944歲她是個女生她是個女生她是個女生她是個女生她是個女生她是個女生她是個女生她是個女生", "brk": "Hook类型: 身份共鸣/反常识\n结构: 夸赞成功人士的母亲 → 幽默反转母亲是网红/普通人 → 引导点赞互动\n为什么火: 用职场成功人士的铺垫制造巨大反差，幽默接地气的母子互动引发情感共鸣\n改编角度: 借用成功人士背后母亲的视角，切入60岁父母主动买福地不连累孩子的痛点进行情感反转", "my": "你走了之后是活着的人烦，很多人以为身后事只能等以后再打算。\n\n其实家里常常有一个人不想谈，另一个觉得要先规划好。\n\n不用等到事情发生才来手忙脚乱，现在就能把圆满规划做好。\n\n第一步，先了解福地和骨灰位。单人骨灰位原价RM62,800，现在Pre-need加上Maintenance，Total RM52,800，20%首付只需RM5,280，还有Special rebate，分期每月RM394。\n\n第二步，看好告别仪式配套。NV Gracious 3D2N Christian Package，Pre-need RM19,800，首付RM3,960，分期每月RM303。从十一月开始，价格会调涨RM1,000。\n\n第三步，准备好身份证正反面和信用卡资料，买两份也只需要一位购买人，直接e-sign PDF就能完成。\n\n以前觉得这种事以后再说，常常留给孩子去烦。\n\n现在自己提前买好双人福地和告别仪式配套，不用拖累家人。\n\n想要了解配套内容，请私信我，我们可以见面或者打电话细聊。\n\nOffer valid until 31/10/2026", "tags": "mother, funny, vlog, birthday, success", "bait": false, "type": "Video", "likes": 939, "comments": 33, "er": 3.27, "followers": 29740, "date": "2026-11-09", "url": "https://www.instagram.com/p/Dfgq4ZDJteU/", "video": true, "ratio": 0, "score": 3.49, "status": "未处理", "x": 1.1}, {"id": "DfJPFNxJGSf", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "My 94-year-old mum is speaking funny Malay again! 😂 Can you understand her?94岁妈妈又讲搞笑马来话啦！😂 你听懂吗？#mother #funny #vlog #malaysia", "transcript": "Selalu saya pikir lah, video apa? You pikir, guna sini, pikir? Ota ada Hahahaha, apa ini? Ota Ota? You ada Ota? Kepala Ota Oh kepala, eh benda ya you ah? Mana younya kepala? Itu mah kepala lo Mana younya Ota? Lalamnya Ota lo Oda, menyak Ota lah Tala itu si lo Hahahaha Apa pun tak tahu, ayo Setiap hari apuku 8 ah? You suka buat apa? 8 tengok TV Tengok apa? Tengok TV TV? Apa TV? Television Television Television Television Tantau Semalam itu berita cakap apa? TV ah Takkan dia freaky lo Dia luar lah, nggak sih, nggak kemahai Lawan ah Dia freaky ya, wah itu orang ah Dengau saya pun tak tahu Yadok sumah habis lo Tadok orang, ini dah sikit ah Hah? Enggak pisong, botong itu ah Apa tuh? Ah Dia luar orang, jarang freaky punya lah Ah oke Wah, banyak orang dulu lo tau Dia enggak pisong mau tap itu mati ya, itu ah Manya payo, itu, itu, itu ah Kok kok kok Manya orang, dia Tadok, Tadok Yadok, banyak payo, itu orang Hmm Malay<|id|> pursuing Ya", "brk": "Hook类型: 身份共鸣\n结构: 记录94岁母亲幽默日常 → 抛出听不懂的马来话互动 → 结尾温馨日常定格\n为什么火: 老人家的天然萌态与幽默日常极具亲和力，轻松搞笑引发观众评论互动。\n改编角度: 拍家里60-70岁长辈抗拒生前规划的搞笑日常，用幽默反差切入事前规划的必要性。", "my": "你走了之后是活着的人烦。\n\n很多家庭里面，常常有一个人不想谈身后事，觉得这种事不需要去烦，以后才打算。\n\n其实不是，家里总要有人先做好圆满规划，才不会给孩子留下麻烦。\n\n第一步，先了解福地和骨灰位。\n单人福地原价要三十五万，双人福地从六万到十三万不等。\n骨灰位单人从六千到两万五，双人从一万二到十万。\n先看好位置，以后不用孩子操心。\n\n第二步，规划告别仪式配套。\n就像 NV Harmony 配ator 或者 NV Gracious 三天两夜基督教配套，把告别仪式提前安排好。\n原价两万两千八百，早做准备可以选限时优惠价，首付只需两千。\n分期可以选四十八个月或者六十个月，每个月按时付，减轻经济压力。\n\n第三步，准备好文件。\n买的时候只需要准备 IC 正反面复印件加上信用卡资料。\n买两份配套也只需要一位购买人。\n选好之后直接 e-sign PDF 就能搞定。\n\n有个六十一岁妇女，她老公说要撒海，觉得不需要去烦。\n妇女说你走了之后是活着的人烦，所以不管他，决定先买两套配套。\n\n以前家里人总是避开不谈，觉得到时再说，结果走的时候手忙脚乱。\n现在自己先走一步做好规划，把福地、骨灰位和配套都定好，家里人以后才不会烦。\n\n如果有兴趣了解详细的配套内容，可以私信我或者打电话，我来向你解释。\nOffer valid until 31/10/2026。", "tags": "mother, funny, vlog, malaysia", "bait": false, "type": "Video", "likes": 839, "comments": 47, "er": 2.98, "followers": 29740, "date": "2026-10-31", "url": "https://www.instagram.com/p/DfJPFNxJGSf/", "video": true, "ratio": 0, "score": 3.3, "status": "未处理", "x": 1.0}, {"id": "DgcSD3vpLjp", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁富贵婆婆穿美美找男友，谁要报名？😂94 & dressed to impress! Any boyfriend applicants?😂 #mother #funny #taiwan #holiday #vacation", "transcript": "", "brk": "Hook类型: 反常识/趣味悬念\n结构: 展示94岁婆婆盛装打扮的吸睛画面 → 抛出幽默风趣的征男友互动文案\n为什么火: 打破大众对老年人刻板印象，展现积极反差感，引发网民好奇与热烈互动\n改编角度: 借用60-70岁长辈主动规划身后事的反差萌，拍幽默短剧带出“与其让孩子烦恼，不如自己把自己安排得美美”的生前规划理念", "my": "94岁老人家都在把自己打扮得漂漂亮亮的，你还在等孩子帮你安排身后事吗？\n\n很多人以为，身后事这种东西，一定要等到七老八十、生病了，或者由孩子来决定，自己完全不用操心。\n\n其实不是这样的。家里常常有一个人不想谈，另一个人觉得不需要去烦，但你走了之后是活着的人烦。\n\n第一步，自己先来了解 NV Harmony Life Plan。专属现有客户的限时闪购原价 RM22,800，现在优惠期只要 RM19,800。\n\n第二步，选择灵活的付款方案。首付仅需 RM2,000，1份配套还可以做 48 个月分期，每个月轻轻轻松松。\n\n第三步，准备好身份证正反面和信用卡资料，买两份也只需要一位购买人，e-sign PDF 马上就能搞定。\n\n以前总觉得这些事很忌讳，也怕拖累孩子，每天都在烦。\n\n现在自己主动做好圆满规划，不仅不用看别人脸色，还能把一切安排得清清楚楚。\n\n今天就把这份限时优惠了解起来。\n\nCan also explain to you over the phone if you want,现在就私信我。", "tags": "mother, funny, taiwan, holiday, vacation", "bait": false, "type": "Video", "likes": 791, "comments": 53, "er": 2.84, "followers": 29740, "date": "2026-12-02", "url": "https://www.instagram.com/p/DgcSD3vpLjp/", "video": true, "ratio": 0, "score": 3.19, "status": "未处理", "x": 1.0}, {"id": "DfUPL0cJv_C", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁还可以接广告？她的反应笑到我😂Umur 94 pun boleh buat iklan?\nTengok reaksi Mak, gelak sampai terguling! 😂#mother #funny #vlog", "transcript": "咦?又不超我自己超但講個混席在打講個時叫你做什麼你就要做什麼叫我做什麼對呀叫你做什麼你打不打打?那你說句有什麼不打你打個打就打你打個打就打我叫你做什麼你就要做什麼你叫做什麼叫我隨身隨身隨身不是做什麼誰叫你打個我們隨身隨負什麼", "brk": "Hook类型: 身份共鸣\n结构: 抛出高龄接广告悬念 → 搞笑母女对话互动 → 展现长辈可爱真实反应\n为什么火: 94岁老人拍广告的反差萌与幽默对话极具人情味，戳中观众笑点。\n改编角度: 拍60岁父母抗拒谈身后事却被子女“强行安排”的搞笑日常，直击生前规划痛点。", "my": "你走了之后是活着的人烦。\n很多人以为身后事不用提，等那一天到了，孩子自然会安排好，或者随随便便撒海就行。\n其实根本不是这样。\n家里常常是一个人不想谈，另一个人决定先做，最后都是活着的人手忙脚乱。\n其实圆满规划可以很简单，分成三个步骤。\n第一步，先了解福地和骨灰位。\n单人福地从三万五起，双人从六万起，骨灰位从六千到两万五不等。\n提前把位置选好，不用留给孩子去烦恼。\n第二步，把告别仪式也买好。\n像 NV Gracious 基督教告别仪式配套，Pre-need 预先规划价是一万九千八百，还可以做分期。\n不用一次过拿出一大笔钱，减轻家里的负担。\n第三步，看好限时优惠和分期方案。\n首付只需百分之二十，或者像闪购那样首付两千，分期可以做到三十六个月、四十八个月或者六十个月。\n按照自己的预算慢慢还。\n有一位六十一岁的妇女，她老公说要撒海，觉得不需要去烦。\n妇女说你走了之后是活着的人烦，不管他，自己决定先买两套配套。\n以前觉得身后事很远，等到事情发生的时候，孩子不仅伤心，还要手忙脚乱找山庄、问价钱。\n现在提前规划好，文件只需要身份证正反面和信用卡资料，买两份也只需要一位购买人，e-sign 签名就搞定。\n如果你想了解清楚 NV Harmony 或 NV Gracious 配套包含什么，可以直接发信息给我，我们约时间见面或者打电话聊。", "tags": "mother, funny, vlog", "bait": false, "type": "Video", "likes": 797, "comments": 49, "er": 2.84, "followers": 29740, "date": "2026-11-04", "url": "https://www.instagram.com/p/DfUPL0cJv_C/", "video": true, "ratio": 0, "score": 3.17, "status": "未处理", "x": 1.0}, {"id": "Den2h-IpmU_", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "Not Michael Jackson—it’s “Mak Kak Action” (Cool Mum, Winning Sis), aged 94 and 54!  不是麦可·杰逊，是94岁和54岁的「妈酷姐胜」！#mother #funny #vlog #michaeljackson #drum", "transcript": "[\"Dance Overround from Markter Yeah, my mother always told me I'll be careful, you know Each and every one of you I feel the love to come true I feel a change in my mind She said girl, I'm the one But the change is not my son She said I'm the one But the change is not my son", "brk": "Hook类型: 反常识 / 身份共鸣\n结构: 94岁潮酷老妈出场 → 配合经典音乐反差跳舞 → 引导观众关注长辈晚年快乐\n为什么火: 打破大众对老年人呆板的传统印象，94岁高龄玩梗跳舞极具视觉反差与温情。\n改编角度: 聚焦「不想给孩子添麻烦却活得通透」的60-70岁潮爸潮妈，拍他们自己提早买好福地、潇洒规划身后事的快乐日常。", "my": "首付仅需两千块，就能把身后事全部安排好。\n\n很多人以为，规划身后事一定要等年纪很大，或者要跟家里人吵架才能谈。\n\n其实不是，家里常常有一个人不想谈，另一个人决定先做。\n\n第一步，先了解福地或者骨灰位。单人福地三万五起，双人六万到一百三十万不等，骨灰位从六千到两万五都有，你可以先选好位置。\n\n第二步，选好你的告别仪式配套。像 NV Harmony 或者 3D2N 基督教配套，原价两万两千八，限时优惠只要一万九千八。\n\n第三步，看你的付款方案。首付两千块，剩下的做分期，一份配套做四十八个月，两份配套做六十个月，每个月跟着分期慢慢付。\n\n以前总觉得这些事以后再说，走了之后是活着的人烦。\n\n现在自己先来买好，不用留给孩子去操心，自己把圆满规划做好。\n\n点击主页私信我，我们约时间见面或者打电话，我来跟你详细说明。", "tags": "mother, funny, vlog, michaeljackson, drum", "bait": false, "type": "Video", "likes": 765, "comments": 55, "er": 2.76, "followers": 29740, "date": "2026-10-18", "url": "https://www.instagram.com/p/Den2h-IpmU_/", "video": true, "ratio": 0, "score": 3.13, "status": "未处理", "x": 1.0}, {"id": "DfrXUakJph1", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁富贵婆婆说：有钱也不要骄傲94-year-old 富贵婆婆 says:\n“Stay humble, even if you’re rich.”#mother #funny #positivity #vlog #petalingstreet", "transcript": "Mả đàng chalten Thanh Dance Nó không cần r señ hả Burning Boss này Ki 특히 trán rất Anh처� đại chúng tôi Tôi nhiều hơn hàng đất operating Mề hbow Hmm K hem DeixaEpvan M pivotal", "brk": "Hook类型: 身份共鸣\n结构: 94岁长者出镜 → 分享人生智慧与心态 → 传递积极正能量\n为什么火: 借高龄长者的权威感与反差萌，传递普世的人生哲学，引发观众情感共鸣与点赞。\n改编角度: 采访60-70岁已做好生前规划的智慧长者，分享“自己安排身后事、不给儿女添麻烦”的通透人生观。", "my": "你走了之后是活着的人烦。\n\n很多人以为，身后事只要等那一天到了再来烦恼就好。\n\n其实不是，真到了那个时候，手忙脚乱的全是家里人。\n\n第一步，提前把福地和告别仪式定下来。单人福地原价三万五，双人福地六万到十三万。趁着现在还能自己做主，先把位置挑好。\n\n第二步，选好你的告别仪式配套。比如 NV Gracious 基督教配套或者 NV Harmony 配套，原价两万两千三百，现在 Pre-need 只要一万九千八。\n\n第三步，看好你的付款方案。首付两千块就能搞定，还可以分四十八个月或者六十个月慢慢付，一个月只要付三百多，不会给家里人添负担。\n\n就像那位六十一岁的妇女一样，她老公说撒海就好不用管，她却坚持先买好双人配套，不让孩子以后为了这些事情烦心。\n\n以前觉得这种事情不用去想，拖到最后都是留给孩子去争、去花冤枉钱。\n\n现在自己提前规划好，首付两千块，Net price 清楚明白，走得安心，家人也省心。\n\n点击下方链接，或者直接私信我，我们来聊聊怎么帮你提前把圆满规划做好。\n\nOffer valid until 31/10/2026", "tags": "mother, funny, positivity, vlog, petalingstreet", "bait": false, "type": "Video", "likes": 780, "comments": 32, "er": 2.73, "followers": 29740, "date": "2026-11-13", "url": "https://www.instagram.com/p/DfrXUakJph1/", "video": true, "ratio": 0, "score": 2.95, "status": "未处理", "x": 0.9}, {"id": "DgZlX4BJZ2P", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁富贵婆婆笑游台湾 - 第一集 94yo Grandma’s Taiwan Fun Episode 1 #mother #funny #vlog #taiwan #vacation", "transcript": "好喝嗎?媽,珍珠奶茶好喝嗎?好喝珍珠奶茶甜還是我甜?我甜哎呀,我問你啊珍珠奶茶甜還是我甜你後面怎樣?我甜啊我們是老子還是老子辣別走開,我們老人家豆腐,你還吃給我咧", "brk": "Hook类型: 身份共鸣与反常识老人互动\n结构: 抛出搞笑对话 → 展现长者可爱反差 → 引发家庭温情共鸣\n为什么火: 打破大众对高龄老人严肃刻板印象，幽默互动极具网感\n改编角度: 拍摄60-70岁父母主动规划身后事时的幽默对话，展现“不给孩子添麻烦”的通透与可爱", "my": "你走了之后是活着的人烦，这句话很多老人家都懂。\n\n很多人以为，身后事一定要等到老了或者病了，才需要去烦恼。\n\n其实不是，年纪大了反而更要自己提前规划好，不用到时候去拖累孩子或者家人。\n\n第一步，先挑好适合自己的福地或者骨灰位。单人骨灰位原价RM62,800，现在有Pre-need优惠价加上Special rebate，Net price只要RM28,900。首付只要付20% DP，剩下的还可以做60个月分期，每月只要付RM394。\n\n第二步，顺便把3天2夜告别仪式配套也先定下来。NV Gracious配套原价RM22,300，现在Pre-need只要RM19,800。首付RM3,960，扣掉Special rebate之后，分48个月分期，每月只要付RM303。\n\n第三步，购买只需要准备IC正反面复印件加上信用卡资料。买两份也只需要一位购买人，直接e-sign PDF就可以了，非常简单省心。\n\n以前家里常常有一个人想先安排，另一个人觉得不用去烦。\n\n现在自己把福地和告别仪式配套都规划好，孩子以后不用烦，自己也走得安心。\n\noffer valid until 31/10/2026，从十一月份开始，价格将会调涨RM1,000。\n\n想了解具体的配套内容，你可以直接私信我，或者我们约时间见面聊，我打电话向你详细解释。", "tags": "mother, funny, vlog, taiwan, vacation", "bait": false, "type": "Video", "likes": 630, "comments": 23, "er": 2.2, "followers": 29740, "date": "2026-12-01", "url": "https://www.instagram.com/p/DgZlX4BJZ2P/", "video": true, "ratio": 0, "score": 2.35, "status": "未处理", "x": 0.7}, {"id": "DglvjZIJzIr", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "如果你爱妈妈，请看到最后。❤️\nLove your mum? Watch till the end.#mother #vlog #vacation #holiday #positivity", "transcript": "你看你帽子這麼厲害你拿著筒筍哇 整筒筍是你拿的你看到沒有你看到沒有前面你看不到你別撞現在我們在扣地來 讓你拿飛機現在先拿船擺個姿勢來等一下所有的油醋 統統都吹散你笑起來真好看像夏天的陽光整個世界全部的時光美的香花圈", "brk": "Hook类型: 情感共鸣 / 孝道绑架\n结构: 旅游日常片段 → 妈妈开心特写 → 引导珍惜陪伴\n为什么火: 利用母亲年迈的真实日常戳中子女内疚感，激发情感共鸣与转发。\n改编角度: 拍60岁父母自己买福地的痛点：与其等以后手忙脚乱，不如现在带他们看好生前规划。", "my": "你走了之后是活着的人烦，老伴说以后撒海不需要管，你是不是也拿他没办法？\n\n很多人以为，身后事一定要等老了、或者家里意见一致了，才能开始慢慢规划。\n\n其实不是，家里常常有一个人不想谈，另一个人生怕给孩子添麻烦，这时候真的不能等。\n\n第一步，先了解福地。单人福地 RM35K，双人福地 RM60K 到 130K 都有。挑好位置让以后有得安放，不用等孩子来操心。\n\n第二步，看好告别仪式配套。像 NV Gracious 3D2N Christian 配套，Pre-need 是 RM19,800。提前把仪式定下来，不用临时手忙脚乱。\n\n第三步，选好付款方案。首付 20% DP，或者像闪购时首付只需 RM2,000，还能分期 48 个月或者 60 个月。每个月负担少一点，事情直接就安排好。\n\n以前家里人总说以后再说，结果拖到最后全留给孩子烦恼。\n\n现在自己走进来提前规划，福地和配套都有了着落，心里才真正踏实。\n\n想要了解具体山庄和配套价格，可以直接在 WhatsApp 联系我，我来给你详细讲解。", "tags": "mother, vlog, vacation, holiday, positivity", "bait": false, "type": "Video", "likes": 563, "comments": 27, "er": 1.98, "followers": 29740, "date": "2026-12-06", "url": "https://www.instagram.com/p/DglvjZIJzIr/", "video": true, "ratio": 0, "score": 2.17, "status": "未处理", "x": 0.7}, {"id": "DfQvwLyPalb", "tracker": "爱娥 Nirvana 竞对", "competitor": "lennice8", "caption": "❤️ 做了生命规划师之后，我们才发现……\n\n这份工作带给我们的，不只是收入，更是人生的成长。\n\n我们学会了倾听、理解、珍惜，也更懂得生命的可贵。\n\n每一次服务，都是一次学习。\n每一个家庭，都让我们有不同的感动。\n\n❤️ 原来，帮助别人的同时，我们也在改变自己。\n\n#生命规划师 #富贵集团 #生命的意义 #团队成长 #有意义的事业 白事姐姐", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 职业感悟引出 → 展现成长与感动 → 升华人生意义\n为什么火: 通过真实从业者的温柔视角输出正能量，引发观众对生命价值的情感共鸣。\n改编角度: 结合「60岁父母自己买福地怕拖累孩子」的痛点，从生命规划师视角讲述见证过最戳心的父母之爱。", "my": "你走了之后是活着的人烦，很多家庭总觉得身后事以后再打算。\n\n老伴说撒海不需要去烦，以后再说。\n\n其实这种事拖到后面，全留给孩子去头疼。\n\n自己先规划好，才不会给家里人添麻烦。\n\n第一步，先挑好福地或者骨灰位。\n\n单人骨灰位原价 RM62,800，现在有优惠价。\n\n首付只需要付 20% DP。\n\n每个月分期付款，减轻手头压力。\n\n第二步，准备好 IC 正反面复印件和信用卡资料。\n\n买两份配套只需要一位购买人。\n\n直接 e-sign PDF 就能搞定。\n\n第三步，算清楚 Net price 和分期月数。\n\n像 3天2夜告别仪式配套，Pre-need 也有特别优惠。\n\n分期可以选 48 个月或者 60 个月。\n\n70 岁夫妇自己走进山庄买下双人福地和配套。\n\n不想孩子以后烦，自己先安排好圆满规划。\n\n以前总觉得身后事还早，遇到事情手忙脚乱。\n\n现在提前规划好，价格也清楚，家里人也安心。\n\n私信我了解 NV Harmony 限时优惠和详细的 Net price。", "tags": "生命规划师, 富贵集团, 生命的意义, 团队成长, 有意义的事业", "bait": false, "type": "Image", "likes": 18, "comments": 0, "er": 2.14, "followers": 841, "date": "2026-11-03", "url": "https://www.instagram.com/p/DfQvwLyPalb/", "video": false, "ratio": 0, "score": 2.14, "status": "未处理", "x": 1.1}, {"id": "Df67IUiJCKh", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁富贵婆婆问： 要我教你们做客家笋粄（Soon Ban）吗？\n94-year-old Grandma asks: Want me to teach you how to make Hakka Soon Ban?#mother #vlog #food #hakka", "transcript": "現在我做的有錢可以出到一點沒有錢出早一點什麼有工作做工什麼東西不要講沒有錢一定要講的喔講什麼講都不得錢回來嗎一定做工回來嘛看怎麼有好做看怎麼有錢多錢去做啦現在我都想說喂人家要我現在什麼都不到我二十幾歲三十歲四十五歲五十歲什麼啊做存板給我的我做出來我就說媽媽很久沒有車裡的存板了存板那屋頭還來弄弄弄茶果啊很好吃的媽媽做的很好吃的現在不可以了現在啊交工人拿給我吃了吃了要不要叫人家打扮要叫人家你死不死", "brk": "Hook类型: 身份共鸣与反常识生活日常\n结构: 94岁老人做客家菜引出话题 → 唠嗑回顾一生辛苦打拼 → 突然转折谈到身后事安排\n为什么火: 高龄老人展现出的通透豁达与接地气的方言唠嗑，天然引发长辈群体的强烈共鸣。\n改编角度: 借60-70岁长辈想自己安排身后事不拖累孩子的心理，拍老人家做饭唠嗑顺便谈事前规划的通透。", "my": "你走了之后是活着的人烦。\n\n很多家里人觉得，身后事还早得很，以后再说吧。\n\n其实不是，等到事情真的发生了，手忙脚乱的才是家里人。\n\n先把福地和告别仪式安排好，自己做主，才不会拖累孩子。\n\n第一步，先了解双人福地和配套。\n\n福地尺寸不一样，价格也不一样，单人到家族都有。\n\n第二步，选择适合自己的分期方案。\n\n首付仅需百分之二十，或者闪购时的固定首付，分期可以选三十六个月、四十八个月或者六十个月。\n\n第三步，确认配套内容和签约。\n\n告别仪式配套有三日两夜的选择，根据宗教安排，准备好身份证复印件和信用卡资料，直接电子签名就可以了。\n\n以前家里人总觉得这种事不用提前烦，等到年纪大了或者事情来了，连买哪里都不知道，还要到处问人。\n\n用对方法提前规划好以后，不但自己安心，连孩子们以后也不用为了这些事情烦恼。\n\n想了解具体的福地价格和限时优惠，直接私信我，我来告诉你怎么安排。\n\nOffer valid until 31/10/2026", "tags": "mother, vlog, food, hakka", "bait": false, "type": "Video", "likes": 550, "comments": 24, "er": 1.93, "followers": 29740, "date": "2026-11-19", "url": "https://www.instagram.com/p/Df67IUiJCKh/", "video": true, "ratio": 0, "score": 2.09, "status": "未处理", "x": 0.7}, {"id": "DfQrpA4PmYT", "tracker": "爱娥 Nirvana 竞对", "competitor": "lennice8", "caption": "❤️ 事前规划，到底有什么好处？\n\n很多人都会说：\n“现在还好好的，为什么要这么早规划？”\n\n其实，事前规划不是因为我们急着要做什么，而是希望趁现在还有时间、有能力，可以自己慢慢做决定。\n\n🌷 自己选择\n喜欢的地点、位置和安排，可以自己决定。\n\n🌷 提前了解费用\n按照自己的经济能力和预算，慢慢规划。\n\n🌷 表达自己的意愿\n把想法提前交代清楚，避免家人日后猜来猜去。\n\n🌷 减轻家人的负担\n不必让家人在最伤心的时候，还要匆忙处理那么多事情。\n\n🌷 减少慌乱\n重要的事情提前安排好，家人就能更从容地面对。\n\n🌷 留下一份爱\n让家人少一点担心，多一点时间好好陪伴、好好告别。\n\n其实，事前规划不是为了提醒我们生命有多短，而是因为我们爱家人，所以愿意提前为他们多想一步。 ❤️\n\n如果是你，你最认同以上哪一个好处呢？\n\n#白事姐姐 #事前规划 #生命规划 #富贵集团 #提前规划 家庭责任 爱的安排 为家人着想 生命教育 NirvanaMalaysia", "transcript": "", "brk": "Hook类型: 痛点直击与反常识引导\n结构: 抛出大众质疑 → 逐一列举事前规划的6大现实好处 → 升华情感并引导互动\n为什么火: 用温柔理性的视角打破对殡葬规划的忌讳，直击“不想连累家人”的华人传统心理\n改编角度: 结合70岁夫妇自己买福地的真实故事，用“自己选总比孩子猜好”切入，推双人福地事前规划", "my": "你走了之后是活着的人烦，很多人觉得现在还好好的，为什么要这么早去规划身后事。\n\n大家都以为，家里老人家身体还硬朗，这些事情等以后老了再说也来得及。\n\n其实不是这样的，真正愿意提前做圆满规划的人，都是因为心疼孩子，不想把乱七八糟的杂事留给家人。\n\n第一，位置可以自己选。趁着现在还能走动，喜欢的福地尺寸和位置，自己看好自己做决定。比如单人福地或者双人福地，价格从几万到十几万都有，自己挑最舒服的。\n\n第二，费用可以慢慢分期。不用一次拿出一大笔钱，首付只需要付两成，剩下的分期慢慢还，像分期四十八个月或者六十个月都可以，每个月负担不会那么重。\n\n第三，意愿提前交代清楚。把福地、骨灰位还有告别仪式配套都安排好，合约签好，家里人以后就不会为这些事情猜来猜去，更不会手忙脚乱。\n\n以前家里人遇到这种事，只能一边伤心一边到处借钱办后事，弄得全家人身心俱疲。\n\n现在自己提前买好 NV Harmony 配套或者双人福地，首付付了，分期做好了，家里人以后多一点时间好好告别。\n\n如果你也想了解具体怎么规划，可以直接私信我，我来告诉你怎么安排最合适。", "tags": "白事姐姐, 事前规划, 生命规划, 富贵集团, 提前规划", "bait": false, "type": "Image", "likes": 16, "comments": 0, "er": 1.9, "followers": 841, "date": "2026-11-03", "url": "https://www.instagram.com/p/DfQrpA4PmYT/", "video": false, "ratio": 0, "score": 1.9, "status": "未处理", "x": 1.0}, {"id": "Detoln1CT97", "tracker": "爱娥 Nirvana 竞对", "competitor": "fuguiauntie", "caption": "94岁妈妈还没考驾照，哥哥就先买“车”了！😂\n\n哥哥在中国买了这玩意给妈妈，她却担心：\n“我这么笨，等下学不会，浪费哥哥的钱……”\n\n我说：“Never try, never know！没试过怎么知道？上次那辆‘跑车轮椅’，你不是驾得不错吗？”\n\n妈妈马上澄清：\n“那个只是做戏！玩一下可以啦！那个是轮椅，这个好像 motorbike！”🤣\n\n原来上次是演技，这次才是考技术！😂\n\n等我有时间，就慢慢教她怎样控制。\n94岁新手准备上路，大家先给她一点信心！💪❤️\n\n#scooter", "transcript": "", "brk": "Hook类型: 痛点直击结合反差幽默\n结构: 抛出94岁妈妈买车趣事 → 展现母女对话制造冲突 → 引导观众留言给信心\n为什么火: 用幽默化解沉重生死话题，94岁学开车反差感极强\n改编角度: 拍父母以为买了摩托代步车，实则是为未来准备的事前规划，幽默带出不拖累孩子的心态", "my": "你走了之后是活着的人烦，这句话很多老人家心里其实都懂。\n\n很多人以为，身后事一定要等到老了、病了、甚至走不动了，才慌慌张张交给孩子去安排。\n\n其实完全不是这样。\n\n家里常常有一个人觉得不需要谈，另一个人却想提前把圆满规划做好。\n\n今天就来聊聊，怎么提前把身后事安排好，不用留给孩子去烦恼。\n\n第一，自己先走进山庄看福地。就像有的 70 岁夫妇一样，怕孩子以后不会买，自己先挑好双人福地，连风水和告别仪式都一起选好，不用等以后。\n\n第二，懂得用限时优惠来规划。比如 NV Harmony 这种专属现有客户的闪购配套，原价 RM22,800，在特定日期内只需要 RM19,800，直接省下几千块。\n\n第三，善用灵活的分期付款。首付只需 RM2,000，剩下的分期可以选择 48 个月或者 60 个月慢慢还，买 2 份配套也只需要 1 位购买人，签个 e-sign PDF 就搞定。\n\n以前觉得身后事很难开口，老人家也避讳不谈，结果全留给孩子去手忙脚乱。\n\n现在懂得提前做好圆满规划，不仅省钱，还不用拖累家人。\n\n想要了解目前有哪些专属优惠和分期方案，现在就直接私信我，我来告诉你。", "tags": "scooter", "bait": false, "type": "Carousel", "likes": 459, "comments": 29, "er": 1.64, "followers": 29740, "date": "2026-10-20", "url": "https://www.instagram.com/p/Detoln1CT97/", "video": false, "ratio": 0, "score": 1.84, "status": "未处理", "x": 0.6}, {"id": "DgC6RcgP8Xh", "tracker": "爱娥 Nirvana 竞对", "competitor": "lennice8", "caption": "敬请期待", "transcript": "", "brk": "", "my": "", "tags": "", "bait": false, "type": "Image", "likes": 14, "comments": 0, "er": 1.66, "followers": 841, "date": "2026-11-22", "url": "https://www.instagram.com/p/DgC6RcgP8Xh/", "video": false, "ratio": 0, "score": 1.66, "status": "未处理", "x": 0.9}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SUPA = 'https://dnjbigtefdzsrpnelrwx.supabase.co';
+const ANON = 'sb_publishable_qDHnVPymBPpGZWvuKqO6mQ_riYO5jaS';
+const STATUSES = ["未处理", "拍摄中", "已处理", "跳过"];
+document.getElementById('updated').textContent = '更新于 2026-12-11 12:21 (GMT+8)';
+const PAGE = 48;
+let shown = PAGE;
+let videoOnly = false;
+let curTab = '全部';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const getKey = () => ANON;  // anon key is baked in — safe, can only change status
+const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byRec = {}; DATA.forEach(d => byRec[d.id] = d);
+const TRENDS = [["mother", 2], ["vlog", 2], ["创业", 2], ["成长", 2], ["女性成长", 2]];
+DATA.forEach(d => {
+  d.days = d.date ? Math.max(0, Math.floor((Date.now() - new Date(d.date + 'T00:00:00')) / 864e5)) : null;
+  d.horse = d.followers > 0 && d.followers < 50000 && ((d.x || 0) >= 2 || d.score >= 10);
+});
+const PRESETS = [
+  { k: 'px', icon: 'trend', label: '真爆款 ×2+', f: d => (d.x || 0) >= 2 },
+  { k: 'pn', icon: 'star', label: '近7天', f: d => d.days !== null && d.days <= 7 },
+  { k: 'ph', icon: 'zap', label: '黑马', f: d => d.horse },
+  { k: 'pb', icon: 'magnet', label: '引流帖', f: d => d.bait },
+];
+const presetOn = {};
+
+function toast(msg, ok) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  t.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// filters
+const comps = [...new Set(DATA.map(d => d.competitor))].sort();
+comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+[...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
+
+function matchQ(d) {
+  const q = ($('fSearch').value || '').trim().toLowerCase();
+  return !q || (d.caption + ' ' + (d.tags || '') + ' ' + (d.transcript || '') + ' ' + (d.brk || '') + ' ' + d.competitor).toLowerCase().includes(q);
+}
+
+function basePool() {
+  const t = $('fTracker').value, c = $('fComp').value;
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+    && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
+}
+
+function filtered() {
+  const s = $('fSort').value;
+  let arr = basePool().filter(d => curTab === '全部' || d.status === curTab);
+  const key = { score:'score', er:'er', comments:'comments', likes:'likes', x:'x' }[s];
+  if (s === 'date') arr.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else arr.sort((a,b) => (b[key]||0) - (a[key]||0));
+  return arr;
+}
+
+let dragRec = null;
+
+function renderTabs() {
+  const pool = basePool();
+  const counts = { '全部': pool.length };
+  STATUSES.forEach(s => counts[s] = pool.filter(d => d.status === s).length);
+  $('tabs').innerHTML = '';
+  ['全部', ...STATUSES].forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (curTab === name ? ' on' : '') + (name !== '全部' ? ' droppable' : '');
+    el.innerHTML = esc(name) + ' <span class="cnt">' + counts[name] + '</span>';
+    el.onclick = () => { curTab = name; shown = PAGE; render(); };
+    if (name !== '全部') {
+      el.ondragover = e => { if (dragRec) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('over');
+        const d = byRec[dragRec]; dragRec = null;
+        if (d && d.status !== name) setStatus(d, name);
+      };
+    }
+    $('tabs').appendChild(el);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, pid = el.dataset.pid;
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
+        el.appendChild(f);
+      }
+      io.unobserve(el);
+    }
+  });
+}, { rootMargin: '400px' });
+
+async function setStatus(d, val) {
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?post_id=eq.' + encodeURIComponent(d.id), {
+      method: 'PATCH',
+      headers: { 'apikey': ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: val })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d.status = val;
+    cacheStatus(d.id, val);
+    toast('✓ @' + d.competitor + ' 已移到「' + val + '」', true);
+  } catch (e) {
+    toast('更新失败: ' + e.message + (String(e.message).includes('401') || String(e.message).includes('403') ? ' — 密钥无效?' : ''), false);
+  }
+  render();
+}
+
+function card(d, idx) {
+  const el = document.createElement('div');
+  el.className = 'card' + ((d.x || 0) >= 2 ? ' outlier' : '');
+  el.style.animationDelay = Math.min(idx % PAGE, 14) * 30 + 'ms';
+  el.draggable = true;
+  el.ondragstart = e => {
+    dragRec = d.id;
+    e.dataTransfer.effectAllowed = 'move';
+    el.classList.add('lifting');
+    document.body.classList.add('dragging');
+  };
+  el.ondragend = () => {
+    el.classList.remove('lifting');
+    document.body.classList.remove('dragging');
+    dragRec = null;
+  };
+  const typeIcon = d.video ? 'video' : (d.type === 'Carousel' ? 'layers' : 'image');
+  const days = d.days, horse = d.horse;
+  const ago = days === null ? '' : (days === 0 ? '今天' : days + '天前');
+  const lines = (d.caption || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const hook = lines[0] || '';
+  const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
+  el.innerHTML = `
+    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="meta">
+      <div class="row1">
+        <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
+        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <span class="badge">${d.type || '-'}</span>
+        ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
+        ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
+        ${d.bait ? '<span class="badge bbait" title="「留言XX」引流打法 — 评论被引流放大,漏斗设计值得学">' + I('magnet') + '引流</span>' : ''}
+        <span class="date" title="${d.date || ''}">${ago}</span>
+      </div>
+      <div class="nums">
+        <span class="num hot" title="Viral Score">${I('flame')}<b>${d.score}</b></span>
+        ${(d.x || 0) >= 2 ? '<span class="num x" title="是自家平均热度的多少倍">' + I('trend') + '<b>×' + d.x + '</b></span>' : ''}
+        <span class="num er" title="Engagement Rate">${I('pct')}<b>${d.er}%</b></span>
+        <span class="num" title="Likes">${I('heart')}<b>${d.likes > 0 ? fmt(d.likes) : '隐藏'}</b></span>
+        <span class="num" title="Comments">${I('msg')}<b>${fmt(d.comments)}</b></span>
+        <span class="num" title="Followers">${I('users')}<b>${fmt(d.followers)}</b></span>
+      </div>
+      <div class="cap" onclick="this.classList.toggle('open')"></div>
+      ${d.brk ? '<div class="ai" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      ${d.my ? '<div class="mine" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      <div class="srow"><label>状态</label><select class="status btn s${d.status}"></select>
+        <button class="abtn copy" title="复制完整文案">${I('copy')}文案</button>
+        ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
+        ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
+        <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+    </div>`;
+  const capEl = el.querySelector('.cap');
+  const restTxt = lines.slice(1).join('\n');
+  capEl.innerHTML = hook ? '<b>' + esc(hook) + '</b>' + (restTxt ? '<br>' + esc(restTxt).replace(/\n/g, '<br>') : '') : '';
+  const aiEl = el.querySelector('.ai');
+  if (aiEl) aiEl.innerHTML = '<b>💡 AI 拆解</b><br>' + esc(d.brk).split(String.fromCharCode(10)).join('<br>');
+  const myEl = el.querySelector('.mine');
+  if (myEl) myEl.innerHTML = '<b>🎬 我的版本(可直接拍)</b><br>' + esc(d.my).split(String.fromCharCode(10)).join('<br>');
+  const sel = el.querySelector('.status');
+  STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = d.status;
+  sel.onchange = () => setStatus(d, sel.value);
+  el.querySelector('.copy').onclick = () =>
+    navigator.clipboard.writeText(d.caption || '').then(() => toast('✓ 文案已复制', true));
+  const micBtn = el.querySelector('.mic');
+  if (micBtn) micBtn.onclick = () =>
+    navigator.clipboard.writeText(tr).then(() => toast('✓ 口播稿已复制', true));
+  const mineBtn = el.querySelector('.minec');
+  if (mineBtn) mineBtn.onclick = () =>
+    navigator.clipboard.writeText(d.my).then(() => toast('✓ 我的改写稿已复制', true));
+  el.querySelector('.brief').onclick = () => {
+    const NL = String.fromCharCode(10);
+    const parts = ['🎬 爆款参考 @' + d.competitor + ((d.x || 0) >= 2 ? '(自家平均 ×' + d.x + ')' : ''),
+      '📊 🔥' + d.score + ' | ER ' + d.er + '% | ❤️ ' + (d.likes > 0 ? fmt(d.likes) : '隐藏') +
+      ' | 💬 ' + fmt(d.comments) + ' | 👥 ' + fmt(d.followers) + (ago ? ' | ' + ago : ''),
+      '🔗 ' + d.url, '✍️ Hook: ' + hook];
+    if (d.brk) parts.push('——— AI 拆解 ———', d.brk);
+    if (d.my) parts.push('——— 我的版本(可直接拍)———', d.my);
+    if (tr) parts.push('——— 竞对原口播稿 ———', tr);
+    parts.push('——— 完整文案 ———', d.caption || '');
+    navigator.clipboard.writeText(parts.join(NL)).then(() => toast('✓ Brief 已复制,可直接发给拍摄/剪辑', true));
+  };
+  io.observe(el.querySelector('.embed'));
+  return el;
+}
+
+function render() {
+  renderTabs();
+  const arr = filtered();
+  const grid = $('grid'); grid.innerHTML = '';
+  arr.slice(0, shown).forEach((d, i) => grid.appendChild(card(d, i)));
+  $('empty').style.display = arr.length ? 'none' : '';
+  $('moreWrap').style.display = arr.length > shown ? '' : 'none';
+}
+
+
+function applyStatusCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    Object.keys(c).forEach(rid => { const d = byRec[rid]; if (d) d.status = c[rid]; });
+  } catch (e) {}
+}
+
+function cacheStatus(rid, val) {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    c[rid] = val; localStorage.setItem('st_cache', JSON.stringify(c));
+  } catch (e) {}
+}
+
+// live status refresh (so weekly-baked page shows current statuses)
+async function refreshStatuses() {
+  applyStatusCache(); render();  // last-known statuses first
+  if (Date.now() - (+localStorage.getItem('st_ts') || 0) < 600000) return;  // 10-min throttle
+  localStorage.setItem('st_ts', String(Date.now()));
+  const fresh = {};
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?select=post_id,status', { headers: { 'apikey': ANON } });
+    if (!r.ok) return;
+    (await r.json()).forEach(row => {
+      const d = byRec[row.post_id];
+      if (d) d.status = row.status || '未处理';
+      if (row.status && row.status !== '未处理') fresh[row.post_id] = row.status;
+    });
+    localStorage.setItem('st_cache', JSON.stringify(fresh));
+    render();
+  } catch (e) {}
+}
+
+['fTracker','fComp','fSort'].forEach(id => $(id).onchange = () => { shown = PAGE; render(); });
+$('fSearch').oninput = () => { shown = PAGE; render(); };
+$('fVideo').onclick = () => { videoOnly = !videoOnly; $('fVideo').classList.toggle('on', videoOnly); shown = PAGE; render(); };
+$('moreBtn').onclick = () => { shown += PAGE; render(); };
+
+// preset quick filters
+$('presets').innerHTML = '<span class="lbl">快筛</span>';
+PRESETS.forEach(p => {
+  const c = document.createElement('span'); c.className = 'chip2';
+  c.innerHTML = I(p.icon) + esc(p.label);
+  c.onclick = () => { presetOn[p.k] = !presetOn[p.k]; c.classList.toggle('on', presetOn[p.k]); shown = PAGE; render(); };
+  $('presets').appendChild(c);
+});
+
+// trending hashtags among outlier posts
+if (TRENDS.length) {
+  $('trends').innerHTML = '<span class="lbl">爆款热词</span>';
+  TRENDS.forEach(([tag, n]) => {
+    const c = document.createElement('span'); c.className = 'chip2';
+    c.textContent = '#' + tag + ' ' + n;
+    c.onclick = () => { $('fSearch').value = $('fSearch').value === tag ? '' : tag; shown = PAGE; render(); };
+    $('trends').appendChild(c);
+  });
+} else { $('trends').style.display = 'none'; }
+
+render();
+refreshStatuses();
+</script>
+<script>
+(function () {
+  var bs = document.querySelectorAll('.theme button');
+  function mark() { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === vrTheme.get())); }); }
+  bs.forEach(function (b) { b.addEventListener('click', function () { vrTheme.set(b.getAttribute('data-t')); }); });
+  document.addEventListener('themechange', mark);
+  mark();
+})();
+</script>
+</body>
+</html>
